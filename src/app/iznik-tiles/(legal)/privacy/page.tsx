@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Iznik Tiles Privacy Policy",
-  description: "Privacy Policy for Iznik Tiles: Triple Match mobile game.",
+  description: "Privacy Policy for Iznik Tiles: Ottoman Mansion mobile game.",
   alternates: {
     canonical: appUrl(iznikTilesApp, "/privacy"),
   },
@@ -20,7 +20,7 @@ export default function IznikTilesPrivacyPage() {
   return (
     <LegalLayout title="Privacy Policy" effectiveDate="October 6, 2026" active="privacy">
       <p>
-        This policy explains how <strong className="text-foreground">Iznik Tiles: Triple Match</strong>{" "}
+        This policy explains how <strong className="text-foreground">Iznik Tiles: Ottoman Mansion</strong>{" "}
         (&ldquo;the game&rdquo;) handles information. The game is developed and published by{" "}
         {siteConfig.name}, an independent developer based in Türkiye (&ldquo;we&rdquo;, &ldquo;us&rdquo;).
       </p>

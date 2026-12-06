@@ -17,7 +17,7 @@ export default function LegalLayout(props: LegalLayoutProps) {
   return (
     <AppLegalLayout
       {...props}
-      appName="Iznik Tiles: Triple Match"
+      appName="Iznik Tiles: Ottoman Mansion"
       appHref="/iznik-tiles"
       links={links}
     />

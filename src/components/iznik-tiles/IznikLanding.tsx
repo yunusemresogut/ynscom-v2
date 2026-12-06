@@ -15,12 +15,12 @@ const UI = "/apps/iznik-tiles/ui";
 
 const content = {
   en: {
-    nav: { how: "How to play", mansion: "Mansion", features: "Features", screens: "Screenshots" },
+    nav: { mansion: "Mansion", album: "Tile Album", how: "How to play", screens: "Screenshots" },
     status: "In App Store review",
-    subtitle: "Relaxing Tile Matching Puzzle",
+    subtitle: "Restore a Mansion Tile by Tile",
     heroText:
-      "Discover the timeless beauty of Iznik tiles in a relaxing triple tile match puzzle. Match three tiles, clear layered boards and restore a historic Ottoman mansion.",
-    heroChips: ["No timers", "No lives", "Plays offline"],
+      "A ruined Ottoman mansion is waiting for you, and its walls are waiting for Iznik tiles. Clear handcrafted puzzle boards, discover the 18 motifs of Iznik ceramics in your Tile Album and bring the mansion back to life, room by room.",
+    heroChips: ["Original Iznik art", "No timers", "No lives", "Plays offline"],
     comingSoon: "Coming soon to the App Store",
     howTitle: "Easy to learn, satisfying to master",
     steps: [
@@ -29,12 +29,24 @@ const content = {
       { title: "Clear the board", text: "Empty the board to win. Plan ahead: if the tray fills up, the level is lost." },
     ],
     trayCaption: "Six slots. Three of a kind. One more tulip and they're gone.",
-    mansionTitle: "Restore a historic mansion",
+    mansionTitle: "Restore an Ottoman mansion",
     mansionText:
-      "Every level you win earns stars and tile shards. Use them to bring a ruined Ottoman mansion back to life, room by room.",
+      "Every level you win earns stars, and tile shards come from pattern tiles and mastered motifs. Spend them on 24 restoration tasks across four areas and watch each one come back to life.",
     mansionHint: "Hover a room to restore it",
     rooms: { avlu: "Courtyard", sofa: "Hall", hamam: "Bathhouse", bahce: "Garden" },
     rewards: { star: "Stars", shard: "Tile shards" },
+    albumTitle: "The Tile Album",
+    albumText:
+      "Iznik ceramics flourished between the 15th and 17th centuries. Every motif in the game comes from that tradition, and each one has a story.",
+    albumPoints: [
+      { title: "Discover", text: "Match a motif on a board for the first time and it joins your album." },
+      { title: "Read its story", text: "Tulips, saz leaves, cintamani, mosque lamps: learn where each motif comes from." },
+      { title: "Master it", text: "Match a motif 30 times to master it. Its card turns gold and you earn a tile shard." },
+    ],
+    motifs: [
+      "Tulip", "Carnation", "Rosette", "Star", "Saz Leaf", "Pomegranate", "Cintamani", "Cypress", "Hatayi",
+      "Drop", "Cloud", "Rose", "Hyacinth", "Bird", "Ewer", "Mosque Lamp", "Grapes", "Knot",
+    ],
     twistsTitle: "New twists as you progress",
     twists: [
       { kind: "pattern", name: "Pattern tiles", text: "Three golden pieces join into a tulip branch and earn a bonus tile shard." },
@@ -51,26 +63,25 @@ const content = {
     ],
     featuresTitle: "Made to relax",
     features: [
-      { title: "Handcrafted levels", text: "Every level is tested by hand and guaranteed to be solvable." },
+      { title: "Handcrafted levels", text: "Every level is checked by a solver and guaranteed to be solvable." },
       { title: "Playful shapes", text: "Hearts, smiley faces, butterflies, fish, tulips and more." },
-      { title: "18 Iznik motifs", text: "Tulips, carnations, pomegranates, cypresses and more." },
+      { title: "Original Iznik art", text: "18 motifs drawn for this game in the colours of real Iznik ceramics." },
       { title: "Your own pace", text: "No timers, no lives, no energy. Play whenever you like." },
       { title: "Free, no purchases", text: "Completely free with no in-app purchases." },
       { title: "English & Turkish", text: "Plays offline, anywhere." },
     ],
-    motifsTitle: "The art of Iznik",
     screensTitle: "Screenshots",
-    ctaTitle: "Relax, focus and match",
+    ctaTitle: "Restore the mansion, tile by tile",
     ctaText: "Iznik Tiles is in App Store review and will be available on iPhone and iPad soon.",
     footer: { privacy: "Privacy Policy", support: "Support", contact: "Contact" },
   },
   tr: {
-    nav: { how: "Nasıl oynanır", mansion: "Konak", features: "Özellikler", screens: "Ekranlar" },
+    nav: { mansion: "Konak", album: "Çini Albümü", how: "Nasıl oynanır", screens: "Ekranlar" },
     status: "App Store incelemesinde",
-    subtitle: "Rahatlatıcı Taş Eşleştirme",
+    subtitle: "Konağı Çini Çini Restore Et",
     heroText:
-      "İznik çinisinin zamansız güzelliğini rahatlatıcı bir üçlü taş eşleştirme oyununda keşfet. Üç taşı eşleştir, katmanlı tahtaları temizle, tarihi bir Osmanlı konağını yeniden canlandır.",
-    heroChips: ["Süre yok", "Can yok", "İnternetsiz oynanır"],
+      "Harap bir Osmanlı konağı seni bekliyor; duvarları da İznik çinilerini. Özenle hazırlanmış bulmaca tahtalarını temizle, İznik çinisinin 18 motifini Çini Albümü'nde keşfet ve konağı oda oda yeniden canlandır.",
+    heroChips: ["Özgün İznik sanatı", "Süre yok", "Can yok", "İnternetsiz oynanır"],
     comingSoon: "Yakında App Store'da",
     howTitle: "Öğrenmesi kolay, ustalaşması keyifli",
     steps: [
@@ -79,12 +90,24 @@ const content = {
       { title: "Tahtayı temizle", text: "Tahtayı boşaltırsan kazanırsın. Hamleni planla: tepsi dolarsa bölüm kaybedilir." },
     ],
     trayCaption: "Altı yuva. Üç aynı taş. Bir lale daha gelirse hepsi kaybolur.",
-    mansionTitle: "Tarihi bir konağı restore et",
+    mansionTitle: "Osmanlı konağını restore et",
     mansionText:
-      "Kazandığın her bölüm yıldız ve çini parçası getirir. Bunlarla harap bir Osmanlı konağını oda oda yeniden hayata döndür.",
+      "Kazandığın her yeni bölüm yıldız getirir; çini parçaları desen taşlarından ve ustalaştığın motiflerden gelir. Bunları dört alandaki 24 onarım görevine harca, her birinin gözünün önünde canlandığını gör.",
     mansionHint: "Onarmak için bir odanın üzerine gel",
     rooms: { avlu: "Avlu", sofa: "Sofa", hamam: "Hamam", bahce: "Bahçe" },
     rewards: { star: "Yıldız", shard: "Çini parçası" },
+    albumTitle: "Çini Albümü",
+    albumText:
+      "İznik çinisi 15. ve 17. yüzyıllar arasında en parlak dönemini yaşadı. Oyundaki her motif bu gelenekten geliyor ve her birinin bir hikâyesi var.",
+    albumPoints: [
+      { title: "Keşfet", text: "Bir motifi tahtada ilk kez eşleştirdiğinde albümüne girer." },
+      { title: "Hikâyesini oku", text: "Lale, saz yaprağı, çintemani, kandil: her motifin nereden geldiğini öğren." },
+      { title: "Ustalaş", text: "Bir motifi 30 kez eşleştirince ustası olursun; kartı altın olur, çini parçası kazanırsın." },
+    ],
+    motifs: [
+      "Lale", "Karanfil", "Rozet", "Yıldız", "Saz Yaprağı", "Nar", "Çintemani", "Servi", "Hatayi",
+      "Damla", "Bulut", "Gül", "Sümbül", "Kuş", "İbrik", "Kandil", "Üzüm", "Düğüm",
+    ],
     twistsTitle: "İlerledikçe yeni sürprizler",
     twists: [
       { kind: "pattern", name: "Desen taşları", text: "Üç altın parça birleşip lale dalı olur, ek çini parçası kazandırır." },
@@ -101,23 +124,22 @@ const content = {
     ],
     featuresTitle: "Rahatlamak için tasarlandı",
     features: [
-      { title: "Özenle hazırlanmış bölümler", text: "Her bölüm tek tek test edildi, hepsi çözülebilir." },
+      { title: "Özenle hazırlanmış bölümler", text: "Her bölüm bir çözücüyle denendi, hepsi mutlaka çözülebilir." },
       { title: "Eğlenceli şekiller", text: "Kalp, gülen yüz, kelebek, balık, lale ve daha fazlası." },
-      { title: "18 İznik motifi", text: "Lale, karanfil, nar, servi ve daha fazlası." },
+      { title: "Özgün İznik sanatı", text: "Gerçek İznik çinisinin renkleriyle bu oyun için çizilmiş 18 motif." },
       { title: "Kendi hızında", text: "Süre yok, can yok, enerji yok. Ne zaman istersen oyna." },
       { title: "Ücretsiz, satın alma yok", text: "Tamamen ücretsiz, uygulama içi satın alma yok." },
       { title: "Türkçe ve İngilizce", text: "İnternetsiz, her yerde oynanır." },
     ],
-    motifsTitle: "İznik sanatı",
     screensTitle: "Ekran görüntüleri",
-    ctaTitle: "Rahatla, odaklan, eşleştir",
+    ctaTitle: "Konağı çini çini restore et",
     ctaText: "Iznik Tiles şu an App Store incelemesinde; çok yakında iPhone ve iPad'de.",
     footer: { privacy: "Gizlilik Politikası", support: "Destek", contact: "İletişim" },
   },
 };
 
 const ROOMS = ["avlu", "sofa", "hamam", "bahce"] as const;
-const SCREENS = ["match", "shapes", "konak", "hard", "butterfly"];
+const SCREENS = ["konak", "album", "story", "match", "shapes", "hard", "butterfly"];
 const MOTIFS = Array.from({ length: 18 }, (_, i) => i);
 
 function SectionTitle({ title, text }: { title: string; text?: string }) {
@@ -159,9 +181,9 @@ export default function IznikLanding() {
         className="border-b border-[#F5C04A]/10 bg-[#0E2649]/85"
         accentClassName="hover:text-[#F5C04A]"
         sections={[
-          { href: "#how", label: c.nav.how },
           { href: "#mansion", label: c.nav.mansion },
-          { href: "#features", label: c.nav.features },
+          { href: "#album", label: c.nav.album },
+          { href: "#how", label: c.nav.how },
           { href: "#screens", label: c.nav.screens },
         ]}
       />
@@ -211,60 +233,30 @@ export default function IznikLanding() {
 
           <div className="relative mx-auto h-[470px] w-full max-w-[460px] sm:h-[540px]">
             <PhoneFrame
-              src={shot("shapes")}
-              alt="Iznik Tiles shaped board"
+              src={shot("album")}
+              alt="Iznik Tiles Tile Album"
               screenColor={COBALT}
               frameClassName="border-[#D9A93A] bg-[#D9A93A]"
               className="absolute left-0 top-12 w-[40%] -rotate-6 opacity-90"
               sizes="200px"
             />
             <PhoneFrame
-              src={shot("konak")}
-              alt="Iznik Tiles mansion"
+              src={shot("match")}
+              alt="Iznik Tiles puzzle board"
               screenColor={COBALT}
               frameClassName="border-[#D9A93A] bg-[#D9A93A]"
               className="absolute right-0 top-12 w-[40%] rotate-6 opacity-90"
               sizes="200px"
             />
             <PhoneFrame
-              src={shot("match")}
-              alt="Iznik Tiles gameplay"
+              src={shot("konak")}
+              alt="Iznik Tiles Ottoman mansion"
               screenColor={COBALT}
               frameClassName="border-[#F5C04A] bg-[#F5C04A] shadow-black/50"
               className="absolute left-1/2 top-0 w-[48%] -translate-x-1/2"
               sizes="240px"
               priority
             />
-          </div>
-        </div>
-      </section>
-
-      {/* Nasıl oynanır */}
-      <section id="how" className="scroll-mt-20 bg-[#0B1F3D] py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <SectionTitle title={c.howTitle} />
-          <div className="grid gap-5 md:grid-cols-3">
-            {c.steps.map((step, i) => (
-              <div key={step.title} className="rounded-3xl border border-[#F5C04A]/15 bg-[#173B6B]/60 p-6">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F5C04A] font-[family-name:var(--font-baloo)] text-xl font-extrabold text-[#12305A]">
-                  {i + 1}
-                </span>
-                <h3 className="mt-5 font-[family-name:var(--font-baloo)] text-xl font-bold">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#D8E2F2]/75">{step.text}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Tepsi örneği */}
-          <div className="mx-auto mt-14 max-w-xl">
-            <div className="grid grid-cols-6 gap-1.5 rounded-2xl border-2 border-[#D9A93A]/50 bg-[#E9DBBF] p-2 shadow-inner sm:gap-2 sm:p-3">
-              {[0, 0, 5, 5, 9, null].map((m, i) => (
-                <div key={i} className="aspect-[5/6] rounded-lg bg-[#D8C7A4]/60">
-                  {m !== null && <Tile motif={m} />}
-                </div>
-              ))}
-            </div>
-            <p className="mt-4 text-center text-sm text-[#D8E2F2]/70">{c.trayCaption}</p>
           </div>
         </div>
       </section>
@@ -304,6 +296,83 @@ export default function IznikLanding() {
             ))}
           </div>
           <p className="mt-4 hidden text-center text-xs text-[#D8E2F2]/50 lg:block">{c.mansionHint}</p>
+        </div>
+      </section>
+
+      {/* Çini Albümü */}
+      <section id="album" className="scroll-mt-20 bg-[#0B1F3D] py-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
+          <SectionTitle title={c.albumTitle} text={c.albumText} />
+          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
+            <div className="space-y-4">
+              {c.albumPoints.map((p, i) => (
+                <div key={p.title} className="flex gap-4 rounded-3xl border border-[#F5C04A]/15 bg-[#173B6B]/60 p-5">
+                  <Tile motif={[0, 4, 15][i]} className="w-12 shrink-0" />
+                  <div>
+                    <h3 className="font-[family-name:var(--font-baloo)] text-xl font-bold">{p.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-[#D8E2F2]/75">{p.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="relative mx-auto h-[440px] w-full max-w-[420px] sm:h-[500px]">
+              <PhoneFrame
+                src={shot("album")}
+                alt={c.albumTitle}
+                screenColor={COBALT}
+                frameClassName="border-[#D9A93A] bg-[#D9A93A]"
+                className="absolute left-0 top-0 w-[50%] -rotate-3"
+                sizes="220px"
+              />
+              <PhoneFrame
+                src={shot("story")}
+                alt={c.motifs[4]}
+                screenColor={COBALT}
+                frameClassName="border-[#F5C04A] bg-[#F5C04A] shadow-black/50"
+                className="absolute right-0 top-10 w-[50%] rotate-3"
+                sizes="220px"
+              />
+            </div>
+          </div>
+
+          <div className="mx-auto mt-16 grid max-w-4xl grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-6 lg:grid-cols-9">
+            {MOTIFS.map((m) => (
+              <figure key={m} className="group flex flex-col items-center gap-2">
+                <Tile motif={m} className="w-full max-w-[72px] transition duration-300 group-hover:-translate-y-1.5 group-hover:rotate-3" />
+                <figcaption className="text-center text-xs font-semibold text-[#D8E2F2]/80">{c.motifs[m]}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Nasıl oynanır */}
+      <section id="how" className="scroll-mt-20 py-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
+          <SectionTitle title={c.howTitle} />
+          <div className="grid gap-5 md:grid-cols-3">
+            {c.steps.map((step, i) => (
+              <div key={step.title} className="rounded-3xl border border-[#F5C04A]/15 bg-[#173B6B]/60 p-6">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F5C04A] font-[family-name:var(--font-baloo)] text-xl font-extrabold text-[#12305A]">
+                  {i + 1}
+                </span>
+                <h3 className="mt-5 font-[family-name:var(--font-baloo)] text-xl font-bold">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#D8E2F2]/75">{step.text}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Tepsi örneği */}
+          <div className="mx-auto mt-14 max-w-xl">
+            <div className="grid grid-cols-6 gap-1.5 rounded-2xl border-2 border-[#D9A93A]/50 bg-[#E9DBBF] p-2 shadow-inner sm:gap-2 sm:p-3">
+              {[0, 0, 5, 5, 9, null].map((m, i) => (
+                <div key={i} className="aspect-[5/6] rounded-lg bg-[#D8C7A4]/60">
+                  {m !== null && <Tile motif={m} />}
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-center text-sm text-[#D8E2F2]/70">{c.trayCaption}</p>
+          </div>
         </div>
       </section>
 
@@ -369,26 +438,13 @@ export default function IznikLanding() {
               </div>
             ))}
           </div>
-
-          <h3 className="mt-20 text-center font-[family-name:var(--font-baloo)] text-2xl font-bold text-[#F5C04A]">
-            {c.motifsTitle}
-          </h3>
-          <div className="mx-auto mt-8 grid max-w-3xl grid-cols-6 gap-2 sm:grid-cols-9 sm:gap-3">
-            {MOTIFS.map((m) => (
-              <Tile
-                key={m}
-                motif={m}
-                className="transition duration-300 hover:-translate-y-1.5 hover:rotate-3"
-              />
-            ))}
-          </div>
         </div>
       </section>
 
       {/* Galeri */}
       <section id="screens" className="scroll-mt-20 bg-[#0B1F3D] py-24">
         <SectionTitle title={c.screensTitle} />
-        <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 sm:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] lg:justify-center">
+        <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 sm:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
           {SCREENS.map((name) => (
             <PhoneFrame
               key={name}

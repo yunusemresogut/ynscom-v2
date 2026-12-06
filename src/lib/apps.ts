@@ -35,12 +35,12 @@ export const quizircleApp: AppEntry = {
 export const iznikTilesApp: AppEntry = {
   slug: "iznik-tiles",
   name: "Iznik Tiles",
-  fullName: "Iznik Tiles: Triple Match",
+  fullName: "Iznik Tiles: Ottoman Mansion",
   icon: "/apps/iznik-tiles/icon.png",
   status: "in-review",
   tagline: {
-    en: "Relaxing tile matching puzzle",
-    tr: "Rahatlatıcı taş eşleştirme",
+    en: "Restore a mansion tile by tile",
+    tr: "Konağı çini çini restore et",
   },
   // Mağazada yayınlanınca bağlantıları ekle ve status'u "live" yap.
   stores: {},

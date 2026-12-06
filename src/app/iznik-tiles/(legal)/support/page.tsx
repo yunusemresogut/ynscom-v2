@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Iznik Tiles Support",
-  description: "Help and frequently asked questions for Iznik Tiles: Triple Match.",
+  description: "Help and frequently asked questions for Iznik Tiles: Ottoman Mansion.",
   alternates: {
     canonical: appUrl(iznikTilesApp, "/support"),
   },
@@ -19,7 +19,15 @@ const faqs: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "A level is too hard. What can I do?",
-    a: "Use jokers: Undo, Hint, Shuffle and Release (moves tiles out of the tray). When a joker runs out, you can refill it by watching an optional ad. If you lose, you can continue once by watching an ad.",
+    a: "Use jokers: Undo, Hint, Shuffle and Pull Out (moves tiles out of the tray). When a joker runs out, you can refill it by watching an optional ad. If you lose, you can continue once by watching an ad.",
+  },
+  {
+    q: "What are stars and tile shards for?",
+    a: "You earn a star for every new level you complete, and tile shards from pattern tiles and from mastering motifs in the Tile Album. Spend them in the Mansion to restore its rooms: the courtyard, the grand hall, the hammam and the garden.",
+  },
+  {
+    q: "How does the Tile Album work?",
+    a: "The first time you match a motif on a board, it is added to your Tile Album (main menu, next to the Mansion card). Tap a motif to read about its place in Iznik and Ottoman art. Match a motif 30 times to master it and earn a tile shard.",
   },
   {
     q: "Will I lose my progress if I delete the game?",
@@ -44,7 +52,7 @@ const faqs: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "How do I turn off sound, music or vibration, or change the language?",
-    a: "Open Settings (gear icon, top right of the main menu). During a game, tap the home button to pause and change sound settings.",
+    a: "Open Settings (gear icon, top right of the main menu). During a game, tap the gear button at the top left to pause and change sound settings.",
   },
 ];
 
