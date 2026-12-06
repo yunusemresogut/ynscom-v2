@@ -18,6 +18,8 @@ import AppFooter from "@/components/apps/AppFooter";
 import PhoneFrame from "@/components/apps/PhoneFrame";
 import StoreBadges from "@/components/apps/StoreBadges";
 import LetterRing from "./LetterRing";
+import CategoryArt, { mixHex } from "./CategoryArt";
+import { CATEGORY_PALETTES } from "./categoryPalette";
 
 const SCREEN_BG = "#0F0F12";
 
@@ -28,14 +30,14 @@ const content = {
     heroA: "Think fast.",
     heroB: "Answer faster.",
     heroText:
-      "Circle the alphabet, answer a question for every letter, race the clock and climb the leaderboards. Type or say your answers, challenge friends to duels and join the weekly tournament.",
-    heroChips: ["A to Z letter circle", "Voice or type", "Turkish & English"],
+      "Circle the alphabet, answer a question for every letter, race the clock and climb the leaderboards. Type or say your answers, play live duels with friends and join the weekly tournament.",
+    heroChips: ["A to Z letter circle", "Voice or type", "Live duels", "Turkish & English"],
     comingSoon: "Coming soon",
     howTitle: "How to play",
     howText: "One letter at a time, all the way around the circle. A short interactive tutorial walks you through it on your first launch.",
     steps: [
       { title: "Letters light up", text: "Letters activate in order. The question for the active letter appears in the middle of the circle." },
-      { title: "Type or say it", text: "Answer with the in-game keyboard or just speak into the microphone. Correct answers earn points and bonus time." },
+      { title: "Type or say it", text: "Answer with the keyboard or just speak into the microphone. Correct answers earn points and bonus time, and small typos still count." },
       { title: "Pass and come back", text: "Not sure? Pass and return to the yellow letters later in the round. Keep your combo alive." },
     ],
     legend: { active: "Active", correct: "Correct", wrong: "Wrong", pass: "Passed" },
@@ -48,9 +50,9 @@ const content = {
     ],
     features: [
       {
-        shot: "classic",
+        shot: "voice",
         title: "Type it or just say it",
-        text: "Use the built-in keyboard or tap the mic and answer out loud. Correct answers add points and bonus time, and every streak grows your combo.",
+        text: "Use the game keyboard or your device keyboard, or tap the mic and answer out loud. Small typos no longer count as wrong: you get the point and see the correct spelling. Every streak grows your combo.",
       },
       {
         shot: "hint",
@@ -59,8 +61,13 @@ const content = {
         list: [
           { icon: "clock", label: "+15 seconds: extend the clock when time runs low" },
           { icon: "shield", label: "Shield: your combo survives the next wrong answer" },
-          { icon: "bulb", label: "Hint: reveal some letters of the answer" },
+          { icon: "bulb", label: "Hint: letters fill into the answer box, you type the rest" },
         ],
+      },
+      {
+        shot: "duel",
+        title: "Live duels with friends",
+        text: "Add friends with your friend code and send a duel in any category. Once your friend accepts, you both play the same questions at the same time and the higher score wins. Friend and duel requests show up instantly in the app.",
       },
       {
         shot: "host",
@@ -69,13 +76,8 @@ const content = {
       },
       {
         shot: "weekly",
-        title: "Weekly tournament & duels",
-        text: "A fresh set of mixed hard questions every week, three free tries and its own global leaderboard. Add friends with your friend code and send 1v1 duels in any category.",
-      },
-      {
-        shot: "results",
-        title: "Every round counts",
-        text: "Score, accuracy, max combo and time bonus after each round. Daily, weekly and all-time leaderboards for every mode and category, plus bronze, silver and gold achievements.",
+        title: "Weekly tournament & leaderboards",
+        text: "A fresh set of mixed hard questions every week, three free tries and its own global ranking. Daily, weekly and all-time leaderboards for every mode and category show the top 100 plus your own rank, and achievements come in bronze, silver and gold.",
       },
     ],
     categoriesTitle: "Nine categories",
@@ -87,20 +89,20 @@ const content = {
       science: "Science",
       sports: "Sports",
       mythology: "Mythology & Legends",
-      food: "Food & Kitchen",
+      food: "Food & Cuisine",
       nature: "Nature & Animals",
-      gaming: "Gaming",
+      gaming: "Gaming World",
     },
     screensTitle: "Screenshots",
     gallery: {
       home: "Quizircle home screen",
-      modes: "Mode selection",
+      game: "A Classic round in progress",
+      voice: "Answering out loud with the microphone",
+      hint: "Hint letters in the answer box",
       categories: "Category selection",
-      classic: "A Classic round in progress",
-      hint: "Hint joker revealing letters",
+      duel: "A live duel starting",
       host: "Host mode",
       weekly: "Weekly tournament",
-      results: "Round results",
     },
     premiumTitle: "Quizircle Premium",
     premiumText:
@@ -115,14 +117,14 @@ const content = {
     heroA: "Hızlı düşün.",
     heroB: "Daha hızlı cevapla.",
     heroText:
-      "Alfabeyi dolaş, her harf için gelen soruyu yanıtla, süreye karşı yarış ve liderlik tablosunda yüksel. Cevabını yaz ya da söyle, arkadaşlarına düello gönder, haftalık turnuvaya katıl.",
-    heroChips: ["A'dan Z'ye harf çemberi", "Sesli veya yazılı", "Türkçe ve İngilizce"],
+      "Alfabeyi dolaş, her harf için gelen soruyu yanıtla, süreye karşı yarış ve liderlik tablosunda yüksel. Cevabını yaz ya da söyle, arkadaşlarınla canlı düello yap, haftalık turnuvaya katıl.",
+    heroChips: ["A'dan Z'ye harf çemberi", "Sesli veya yazılı", "Canlı düello", "Türkçe ve İngilizce"],
     comingSoon: "Yakında",
     howTitle: "Nasıl oynanır?",
     howText: "Harf harf, çemberin etrafında tam tur. İlk açılışta kısa bir interaktif eğitim sana temelleri gösterir.",
     steps: [
       { title: "Harfler sırayla yanar", text: "Çemberdeki harfler alfabetik sırayla aktif olur. Aktif harfin sorusu çemberin ortasında görünür." },
-      { title: "Yaz ya da söyle", text: "Oyun içi klavyeyle yaz veya mikrofona söyle. Doğru cevaplar puan ve ek süre kazandırır." },
+      { title: "Yaz ya da söyle", text: "Klavyeyle yaz veya mikrofona söyle. Doğru cevaplar puan ve ek süre kazandırır, küçük yazım hataları yanlış sayılmaz." },
       { title: "Pas geç, geri dön", text: "Emin değil misin? Pas ver, tur içinde sarı harflere geri dön. Combo serini koru." },
     ],
     legend: { active: "Aktif", correct: "Doğru", wrong: "Yanlış", pass: "Pas" },
@@ -135,9 +137,9 @@ const content = {
     ],
     features: [
       {
-        shot: "classic",
+        shot: "voice",
         title: "Yaz ya da söyle",
-        text: "Oyun içi klavyeyle yaz ya da mikrofona dokunup cevabını sesli söyle. Doğru cevaplar puan ve ek süre getirir, art arda bildikçe combo serin büyür.",
+        text: "Oyun klavyesini ya da cihaz klavyeni kullan, istersen mikrofona dokunup cevabını sesli söyle. Küçük yazım hataları artık yanlış sayılmıyor: puanı alırsın, doğru yazılışı görürsün. Art arda bildikçe combo serin büyür.",
       },
       {
         shot: "hint",
@@ -146,8 +148,13 @@ const content = {
         list: [
           { icon: "clock", label: "+15 saniye: süre daraldığında turu uzat" },
           { icon: "shield", label: "Kalkan: bir sonraki yanlışta combo serin bozulmaz" },
-          { icon: "bulb", label: "İpucu: cevaptaki bazı harfleri aç" },
+          { icon: "bulb", label: "İpucu: harfler cevap kutusuna yerleşir, gerisini sen yazarsın" },
         ],
+      },
+      {
+        shot: "duel",
+        title: "Arkadaşlarınla canlı düello",
+        text: "Arkadaş kodunla arkadaş ekle, istediğin kategoride düello gönder. Arkadaşın kabul edince ikiniz aynı anda aynı soruları oynarsınız, yüksek skor kazanır. Arkadaşlık ve düello istekleri uygulama içinde anında bildirilir.",
       },
       {
         shot: "host",
@@ -156,13 +163,8 @@ const content = {
       },
       {
         shot: "weekly",
-        title: "Haftalık turnuva ve düellolar",
-        text: "Her hafta yeni bir karma zor soru seti, haftada üç ücretsiz deneme ve ayrı bir global sıralama. Arkadaş kodunla arkadaş ekle, istediğin kategoride 1v1 düello gönder.",
-      },
-      {
-        shot: "results",
-        title: "Her tur sayılır",
-        text: "Tur sonunda skor, isabet, maksimum combo ve süre bonusu. Her mod ve kategori için günlük, haftalık ve tüm zamanlar sıralaması; bronz, gümüş ve altın başarımlar.",
+        title: "Haftalık turnuva ve sıralamalar",
+        text: "Her hafta yeni bir karma zor soru seti, haftada üç ücretsiz deneme ve ayrı bir global sıralama. Her mod ve kategori için günlük, haftalık ve tüm zamanlar sıralamalarında ilk 100 ve kendi yerin bir arada; başarımlar bronz, gümüş ve altın kademeli.",
       },
     ],
     categoriesTitle: "Dokuz kategori",
@@ -181,13 +183,13 @@ const content = {
     screensTitle: "Ekran görüntüleri",
     gallery: {
       home: "Quizircle ana ekranı",
-      modes: "Mod seçimi",
+      game: "Devam eden bir Klasik tur",
+      voice: "Mikrofonla sesli cevap",
+      hint: "Cevap kutusundaki ipucu harfleri",
       categories: "Kategori seçimi",
-      classic: "Devam eden bir Klasik tur",
-      hint: "Harfleri açan ipucu jokeri",
+      duel: "Başlayan bir canlı düello",
       host: "Sen Sor modu",
       weekly: "Haftalık turnuva",
-      results: "Tur sonucu",
     },
     premiumTitle: "Quizircle Premium",
     premiumText:
@@ -202,7 +204,9 @@ const FREE_CATEGORIES = ["general", "history", "technology", "science", "sports"
 const PREMIUM_CATEGORIES = ["mythology", "food", "nature", "gaming"] as const;
 const MODE_ICONS = [HiOutlineSparkles, HiOutlineBolt, HiOutlineUserGroup, HiOutlineTrophy];
 const LIST_ICONS = { clock: HiOutlineClock, shield: HiOutlineShieldCheck, bulb: HiOutlineLightBulb };
-const GALLERY = ["home", "modes", "categories", "classic", "hint", "host", "weekly", "results"] as const;
+const GALLERY = ["home", "game", "voice", "hint", "categories", "duel", "host", "weekly"] as const;
+/** Kategori karosu: uygulamadaki gibi kategori renginin koyu zemine karışmış tonu, sağ altta taşan figür */
+const TILE_SURFACE = "#1A1A22";
 
 function SectionTitle({ title, text }: { title: string; text?: string }) {
   return (
@@ -380,19 +384,30 @@ export default function QuizircleLanding() {
       <section className="py-24">
         <div className="mx-auto max-w-5xl px-5 sm:px-6">
           <SectionTitle title={c.categoriesTitle} text={c.categoriesText} />
-          <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-9">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {[...FREE_CATEGORIES, ...PREMIUM_CATEGORIES].map((key) => {
               const premium = (PREMIUM_CATEGORIES as readonly string[]).includes(key);
+              const palette = CATEGORY_PALETTES[key];
               return (
                 <div
                   key={key}
-                  className={`relative flex flex-col items-center gap-3 rounded-2xl border p-4 text-center ${
-                    premium ? "border-[#FACC15]/25 bg-[#FACC15]/5" : "border-white/5 bg-[#1A1A22]"
-                  }`}
+                  className="relative h-28 overflow-hidden rounded-2xl border-b-[5px] p-4 sm:h-32"
+                  style={{
+                    backgroundColor: mixHex(palette.face, TILE_SURFACE, 0.72),
+                    borderBottomColor: mixHex(palette.face, TILE_SURFACE, 0.45),
+                  }}
                 >
-                  {premium && <FaCrown className="absolute right-2.5 top-2.5 h-3 w-3 text-[#FACC15]" />}
-                  <Image src={`/apps/quizircle/categories/${key}.png`} alt="" width={48} height={48} />
-                  <span className="text-xs font-medium leading-tight text-white/85">{c.categories[key]}</span>
+                  <span className="relative z-10 block max-w-[60%] text-sm font-bold leading-tight text-white sm:text-base">
+                    {c.categories[key]}
+                  </span>
+                  {premium && <FaCrown className="absolute right-3 top-3 z-10 h-3.5 w-3.5 text-[#FACC15]" />}
+                  <div className="pointer-events-none absolute -bottom-4 -right-3">
+                    <CategoryArt
+                      categoryId={key}
+                      size={104}
+                      tones={{ deep: palette.lip, base: palette.face, pale: palette.light, white: "#FFFFFF" }}
+                    />
+                  </div>
                 </div>
               );
             })}

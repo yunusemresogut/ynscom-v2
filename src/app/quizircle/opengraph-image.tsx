@@ -15,7 +15,7 @@ export default async function Image() {
   const [icon, home, classic] = await Promise.all([
     asset("icon.png", "image/png"),
     asset("screens/en/home.jpg", "image/jpeg"),
-    asset("screens/en/classic.jpg", "image/jpeg"),
+    asset("screens/en/game.jpg", "image/jpeg"),
   ]);
 
   const phone = (src: string, top: number) => (
